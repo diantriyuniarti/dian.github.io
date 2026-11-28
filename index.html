@@ -1828,10 +1828,13 @@
     <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10">
       
       <!-- 2 Columns Grid: Left Editorial Pitch & Direct Channels, Right Send Message Card -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start reveal">
+      <div class="flex flex-col lg:grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         
-        <!-- Left Column: Editorial Pitch, Action Buttons, Channels & Focus Areas -->
-        <div class="lg:col-span-6 space-y-6">
+        <!-- Left Column: contents on mobile (allows reordering children), col-span-6 block on desktop -->
+        <div class="contents lg:block lg:col-span-6 lg:space-y-6">
+          
+          <!-- Pitch, Heading & Action Buttons (order-1 on mobile) -->
+          <div class="order-1 space-y-6">
           
           <!-- Tag / Badge (Polos / Neutral Monospace) -->
           <div class="text-xs sm:text-sm font-mono font-bold tracking-widest text-neutral-400 uppercase mb-3 sm:mb-4">
@@ -1881,8 +1884,10 @@
             </div>
           </div>
 
-          <!-- 4 Direct Contact Channels (Polos / Neutral Borders & Icons) -->
-          <div class="pt-6 border-t border-b border-neutral-800 divide-y divide-neutral-800">
+          </div>
+
+          <!-- 4 Direct Contact Channels (order-3 on mobile: positioned below Send Message) -->
+          <div class="order-3 w-full pt-6 lg:pt-6 border-t border-b border-neutral-800 divide-y divide-neutral-800">
             
             <!-- Email Row -->
             <a href="mailto:diantriyuniarti025@gmail.com" class="py-3.5 flex items-center justify-between group transition">
@@ -1948,13 +1953,11 @@
 
           </div>
 
-          
-
         </div>
 
-        <!-- Right Column: Interactive Send Message Card (WARNA POLOS / PURE CLEAN NEUTRAL) -->
-        <div class="lg:col-span-6">
-          <div id="message-card" class="rounded-2xl bg-[#141414] border border-neutral-800 p-6 sm:p-8 relative">
+        <!-- Right Column: Interactive Send Message Card (order-2 on mobile: positioned above 4 Channels) -->
+        <div class="order-2 w-full lg:order-none lg:col-span-6">
+          <div id="message-card" class="rounded-none bg-[#141414] border border-neutral-800 p-6 sm:p-8 relative">
             
             <!-- Card Header: Clean Polos Neutral -->
             <div class="mb-6">
