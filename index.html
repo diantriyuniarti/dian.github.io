@@ -941,16 +941,24 @@
             </div>
           </div>
 
-          <!-- Ask on WhatsApp CTA -->
-          <div class="text-left sm:text-right">
+          <!-- Ask on WhatsApp CTA + Carousel Controls -->
+          <div class="flex flex-wrap items-center justify-between sm:justify-end gap-4">
             <a href="https://wa.me/6289660164156" target="_blank" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono text-emerald-400 hover:text-emerald-300 transition">
               <span>↑ ask about any of these on WhatsApp</span>
             </a>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="archiveCarouselPrevBtn" onclick="scrollArchiveCarousel(-1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-stone-900 border border-stone-800 text-stone-300 hover:text-white hover:bg-stone-800 flex items-center justify-center transition cursor-pointer" title="Sebelumnya">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button id="archiveCarouselNextBtn" onclick="scrollArchiveCarousel(1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-stone-900 border border-stone-800 text-stone-300 hover:text-white hover:bg-stone-800 flex items-center justify-center transition cursor-pointer" title="Selanjutnya">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Horizontal Rail of Compact Paper Cards (Matches media_1795806574179_c1575f15.png) -->
-        <div class="flex gap-5 sm:gap-6 overflow-x-auto pt-6 pb-8 px-2 scrollbar-none snap-x snap-mandatory">
+        <!-- Horizontal Auto-Slide Rail of Compact Paper Cards -->
+        <div id="archiveCarouselTrack" class="flex gap-5 sm:gap-6 overflow-x-auto pt-6 pb-8 px-2 no-scrollbar scrollbar-none scroll-smooth snap-x snap-mandatory cursor-grab active:cursor-grabbing">
 
         <!-- COMPACT ARCHIVE CARD: APOTIK (UI/UX) -->
         <div onclick="openModal('modal-apotek')"
@@ -3444,6 +3452,57 @@
     }
 
     startPubAutoSwipe();
+
+    // ==================== AUTO-SLIDE ARCHIVE.INDEX CAROUSEL ENGINE ====================
+    const archiveTrack = document.getElementById('archiveCarouselTrack');
+    let archiveAutoSlideInterval = null;
+    let isArchiveUserInteracting = false;
+
+    function getArchiveCardStep() {
+      if (!archiveTrack) return 350;
+      const visibleCard = Array.from(archiveTrack.querySelectorAll('.project-card'))
+        .find(el => el.style.display !== 'none' && el.offsetWidth > 0);
+      return visibleCard ? visibleCard.offsetWidth + 24 : 350;
+    }
+
+    function scrollArchiveCarousel(direction) {
+      if (!archiveTrack) return;
+      const maxScroll = archiveTrack.scrollWidth - archiveTrack.clientWidth - 15;
+      if (maxScroll <= 0) return;
+      if (direction > 0 && archiveTrack.scrollLeft >= maxScroll) {
+        archiveTrack.scrollTo({ left: 0, behavior: 'smooth' });
+      } else if (direction < 0 && archiveTrack.scrollLeft <= 10) {
+        archiveTrack.scrollTo({ left: archiveTrack.scrollWidth, behavior: 'smooth' });
+      } else {
+        archiveTrack.scrollBy({ left: getArchiveCardStep() * direction, behavior: 'smooth' });
+      }
+    }
+
+    function startArchiveAutoSlide() {
+      if (archiveAutoSlideInterval) clearInterval(archiveAutoSlideInterval);
+      archiveAutoSlideInterval = setInterval(() => {
+        if (!isArchiveUserInteracting && archiveTrack) {
+          const maxScroll = archiveTrack.scrollWidth - archiveTrack.clientWidth - 15;
+          if (maxScroll <= 0) return;
+          if (archiveTrack.scrollLeft >= maxScroll) {
+            archiveTrack.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            scrollArchiveCarousel(1);
+          }
+        }
+      }, 3000);
+    }
+
+    if (archiveTrack) {
+      archiveTrack.addEventListener('mouseenter', () => { isArchiveUserInteracting = true; });
+      archiveTrack.addEventListener('mouseleave', () => { isArchiveUserInteracting = false; });
+      archiveTrack.addEventListener('touchstart', () => { isArchiveUserInteracting = true; }, { passive: true });
+      archiveTrack.addEventListener('touchend', () => {
+        setTimeout(() => { isArchiveUserInteracting = false; }, 2500);
+      }, { passive: true });
+    }
+
+    startArchiveAutoSlide();
 
     // Contact Form Email Draft Generator (Matching Reference UX)
   function handleSendDraft(event) {
