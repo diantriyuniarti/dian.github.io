@@ -284,14 +284,14 @@
 
       <!-- Right: Action CTA -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <!-- Let's Talk CTA Pill -->
-        <a href="#kontak" class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold bg-white text-slate-950 hover:bg-slate-100 transition shadow-md whitespace-nowrap">
+        <!-- Let's Talk Sharp Rectangular CTA Box -->
+        <a href="#kontak" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-none text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider bg-[#141414] hover:bg-[#202020] text-white border border-neutral-700 hover:border-neutral-400 transition whitespace-nowrap">
           <span>Let's Talk</span>
           <i data-lucide="arrow-up-right" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
         </a>
 
         <!-- Mobile Menu Toggle Button -->
-        <button id="mobileMenuBtn" aria-label="Open Menu" class="md:hidden p-1.5 sm:p-2 rounded-lg border border-slate-700 text-slate-300 hover:text-white hover:bg-white/5 transition">
+        <button id="mobileMenuBtn" aria-label="Open Menu" class="md:hidden p-1.5 sm:p-2 rounded-none border border-neutral-700 text-neutral-300 hover:text-white hover:bg-white/5 transition">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1495,42 +1495,38 @@
           </h3>
         </div>
 
-        <div class="divide-y divide-neutral-800/80 border-t border-b border-neutral-800/80">
+        <div class="max-w-4xl space-y-5 border-l-2 border-neutral-800 pl-6 ml-2 sm:ml-4">
           
           <!-- Universitas Pamulang -->
-          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-6">
-            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
-              <span class="text-xs font-mono text-neutral-500 sm:w-40 shrink-0">2022 – Aug 2026</span>
-              <h4 class="text-sm sm:text-base font-bold text-white font-sans">Universitas Pamulang</h4>
-            </div>
-            <span class="text-xs font-mono text-rose-400 font-semibold sm:text-right">B.S. Informatics Engineering · GPA 3.65</span>
+          <div class="relative">
+            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#8c4052] ring-4 ring-[#0a0a0a]"></span>
+            <div class="text-xs font-mono text-neutral-500">2022 – Aug 2026</div>
+            <h4 class="text-base font-bold text-white mt-0.5 font-sans">Universitas Pamulang</h4>
+            <p class="text-xs text-rose-400 font-mono font-semibold">B.S. Informatics Engineering · GPA 3.65 / 4.00</p>
           </div>
 
           <!-- Kopiluvium -->
-          <div onclick="openModal('modal-kopiluvium')" class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-6 cursor-pointer group hover:bg-white/[0.02] transition-colors">
-            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
-              <span class="text-xs font-mono text-neutral-500 sm:w-40 shrink-0">May – Jun 2025</span>
-              <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-rose-400 transition-colors font-sans">Kopiluvium</h4>
-            </div>
-            <span class="text-xs font-mono text-neutral-400 group-hover:text-white transition-colors sm:text-right">Web Developer (Kerja Praktek) ↗</span>
+          <div onclick="openModal('modal-kopiluvium')" class="relative group cursor-pointer">
+            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-neutral-600 group-hover:bg-rose-500 transition-colors ring-4 ring-[#0a0a0a]"></span>
+            <div class="text-xs font-mono text-neutral-500">May – Jun 2025</div>
+            <h4 class="text-base font-bold text-white group-hover:text-rose-400 transition-colors mt-0.5 font-sans">Kopiluvium <span class="text-xs font-mono text-neutral-500 group-hover:text-rose-400">↗</span></h4>
+            <p class="text-xs text-neutral-400 font-mono">Web Developer (Kerja Praktek)</p>
           </div>
 
           <!-- UNSRAT Manado -->
-          <div onclick="openModal('modal-pmm')" class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-6 cursor-pointer group hover:bg-white/[0.02] transition-colors">
-            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
-              <span class="text-xs font-mono text-neutral-500 sm:w-40 shrink-0">Jan – Jun 2024</span>
-              <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-rose-400 transition-colors font-sans">Universitas Sam Ratulangi (UNSRAT)</h4>
-            </div>
-            <span class="text-xs font-mono text-neutral-400 group-hover:text-white transition-colors sm:text-right">Student Exchange (PMM Batch 4) ↗</span>
+          <div onclick="openModal('modal-pmm')" class="relative group cursor-pointer">
+            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-neutral-600 group-hover:bg-rose-500 transition-colors ring-4 ring-[#0a0a0a]"></span>
+            <div class="text-xs font-mono text-neutral-500">Jan – Jun 2024</div>
+            <h4 class="text-base font-bold text-white group-hover:text-rose-400 transition-colors mt-0.5 font-sans">Universitas Sam Ratulangi (UNSRAT), Manado <span class="text-xs font-mono text-neutral-500 group-hover:text-rose-400">↗</span></h4>
+            <p class="text-xs text-neutral-400 font-mono">Student Exchange Program (PMM Batch 4)</p>
           </div>
 
           <!-- SMA Negeri 1 Astanajapura -->
-          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-6">
-            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
-              <span class="text-xs font-mono text-neutral-500 sm:w-40 shrink-0">2019 – 2022</span>
-              <h4 class="text-sm sm:text-base font-bold text-white font-sans">SMA Negeri 1 Astanajapura, Cirebon</h4>
-            </div>
-            <span class="text-xs font-mono text-neutral-500 sm:text-right">High School Diploma · MIPA</span>
+          <div class="relative">
+            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-neutral-700 ring-4 ring-[#0a0a0a]"></span>
+            <div class="text-xs font-mono text-neutral-500">2019 – 2022</div>
+            <h4 class="text-base font-bold text-white mt-0.5 font-sans">SMA Negeri 1 Astanajapura, Cirebon</h4>
+            <p class="text-xs text-neutral-400 font-mono">High School Diploma · MIPA</p>
           </div>
 
         </div>
