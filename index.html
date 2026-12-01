@@ -1065,7 +1065,7 @@
           <div>
             <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-stone-600 border-b border-stone-300/70 pb-1.5">
               <span class="truncate pr-1">UNSRAT · PMM 4 · 2024</span>
-              <span class="shrink-0 font-bold text-rose-800">STATE MACHINE ↗</span>
+              <a href="projects/fsa-validator/index.html" target="_blank" onclick="event.stopPropagation()" class="shrink-0 font-bold text-rose-800 hover:text-rose-950 underline decoration-rose-400">LIVE DEMO ↗</a>
             </div>
 
             <!-- Title -->
@@ -1080,7 +1080,7 @@
 
             <!-- Media Preview Container -->
             <div class="h-32 sm:h-36 w-full rounded-sm overflow-hidden bg-stone-950 border border-stone-400/80 my-2.5 relative group/img shadow-inner">
-              <img src="assets/images/ss_automata.png" alt="FSA Validator" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition duration-500" />
+              <img src="assets/images/ss_automata.png?v=2" alt="FSA Validator" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition duration-500" />
               <div class="absolute inset-0 bg-stone-950/15 group-hover/img:bg-transparent transition"></div>
             </div>
 
@@ -2871,7 +2871,7 @@
           <div class="absolute -top-2 -right-2 w-10 sm:w-12 h-3.5 sm:h-4 bg-[#ede3cc]/85 border border-stone-300/60 rotate-[25deg] shadow-2xs pointer-events-none z-10"></div>
 
           <div class="w-full h-52 sm:h-60 bg-stone-100 border border-stone-200 overflow-hidden">
-            <img src="assets/images/ss_automata.png" alt="Pengujian Validator Automata Notasi Ilmiah" class="w-full h-full object-cover object-top" />
+            <img src="assets/images/ss_automata.png?v=2" alt="Pengujian Validator Automata Notasi Ilmiah" class="w-full h-full object-cover object-top" />
           </div>
           <div class="text-[11px] font-mono text-stone-500 mt-2 text-center">// Antarmuka Pengujian String Bilangan &amp; Visualisasi Transisi State</div>
         </div>
@@ -2909,7 +2909,9 @@
 
       <!-- Dossier Footer -->
       <div class="px-5 sm:px-8 py-3.5 sm:py-4 border-t border-stone-300/90 bg-[#f4eee3] flex items-center justify-between gap-3 shrink-0">
-        <span class="text-xs font-mono text-stone-500">// Praktikum Teori Bahasa &amp; Automata UNSRAT</span>
+        <a href="projects/fsa-validator/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider bg-stone-900 text-stone-50 hover:bg-black transition border border-stone-900">
+          <span>Buka Aplikasi Live ↗</span>
+        </a>
         <button onclick="closeModal('modal-automata')" class="px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider bg-stone-200 hover:bg-stone-300 text-stone-900 border border-stone-400 transition cursor-pointer">
           Tutup
         </button>
